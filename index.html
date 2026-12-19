@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuditBrief — Local WCAG &amp; Pre-Launch PDF Reports for Chrome</title>
+    <meta
+      name="description"
+      content="Run 100% local WCAG accessibility and 12-point pre-launch checks on any webpage (including localhost and private staging) and export white-label client PDF reports."
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f8fafc;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --brand: #2563eb;
+        --brand-dark: #1d4ed8;
+        --pass: #16a34a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+      }
+      .logo {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .nav-links a:hover { color: var(--text); }
+      .hero {
+        padding: 64px 0 48px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--pass);
+        background: #dcfce7;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 auto 16px;
+        max-width: 720px;
+        font-size: 40px;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+      }
+      .lead {
+        margin: 0 auto 28px;
+        max-width: 620px;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      .cta-row {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #ffffff;
+      }
+      .btn-primary:hover { background: var(--brand-dark); }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      section { padding: 48px 0; border-top: 1px solid var(--border); }
+      h2 {
+        margin: 0 0 24px;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+        text-align: center;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        background: var(--surface);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .plan {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        background: #ffffff;
+      }
+      .plan-pro {
+        border: 2px solid var(--brand);
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+      }
+      .plan-name {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0 0 6px;
+      }
+      .price {
+        font-size: 34px;
+        font-weight: 800;
+        margin: 0 0 14px;
+      }
+      .price span {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .plan ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+      footer a { color: var(--brand); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="logo" href="./">AuditBrief</a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <span class="pill">100% Local Chrome Extension · Works on localhost &amp; staging</span>
+        <h1>Client-Ready WCAG &amp; Pre-Launch PDF Reports in One Click</h1>
+        <p class="lead">
+          AuditBrief runs automated WCAG 2.1 accessibility checks and a 12-point pre-launch checklist directly inside Chrome — then generates a clean, white-label A4 PDF report ready to deliver to your clients.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Get AuditBrief Pro (€9/mo)</a>
+          <a class="btn btn-secondary" href="#features">See What's Checked</a>
+        </div>
+      </div>
+
+      <section id="features">
+        <h2>Built for Web Agencies, Freelancers &amp; QA Teams</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>100% Local &amp; Private</h3>
+            <p>
+              Runs entirely inside your browser on localhost, VPNs, and password-protected staging environments. Audited page data never leaves your machine.
+            </p>
+          </div>
+          <div class="card">
+            <h3>WCAG 2.1 Accessibility</h3>
+            <p>
+              Powered by axe-core. Surfaces critical, serious, moderate, and minor violations with affected CSS selectors and plain descriptions.
+            </p>
+          </div>
+          <div class="card">
+            <h3>12-Point Pre-Launch Checklist</h3>
+            <p>
+              Catches forgotten noindex tags, missing titles/meta descriptions, incomplete OpenGraph cards, broken images, heading skips, and HTTP issues.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <div class="pricing">
+          <div class="plan">
+            <div class="plan-name">Free</div>
+            <div class="price">€0 <span>forever</span></div>
+            <ul>
+              <li>Unlimited local WCAG accessibility audits</li>
+              <li>Full 12-point Pre-Launch checklist</li>
+              <li>Report preview with AuditBrief attribution</li>
+            </ul>
+          </div>
+          <div class="plan plan-pro">
+            <div class="plan-name">Pro</div>
+            <div class="price">€9 <span>/ month</span></div>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Custom agency / brand name &amp; accent color</li>
+              <li>Upload your own agency logo (stored locally)</li>
+              <li>Clean white-label A4 PDF export (no watermark)</li>
+              <li>Cancel anytime via Polar customer portal</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        AuditBrief Chrome Extension · <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </body>
+</html>
